@@ -28,7 +28,7 @@ export default {
   version,
   hostedWorkflows: 'right-git-ci-only',
   distribution: { provider: 'github-releases', repository: 'Orthic-Labs/ember', updaterKeyId: '29395F9FF466261D', updaterPublicKey },
-  // The tool name release runs; the version is package.json packageManager (pnpm@11.25.0).
+  // The tool name release runs; the version is package.json packageManager (pnpm@12.29.0).
   packageManager: 'pnpm',
   nativeAssembly: { cargoManifest: 'apps/lightcraft-desktop/Cargo.toml' },
   // M21/M23 release-switch scan (switches.json lists every environment read the shipped code does; directories below never ship).
