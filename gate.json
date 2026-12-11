@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "id": "fmt-root",
+      "cmd": "cargo fmt --all -- --check",
+      "dir": ".",
+      "reads": ["Cargo.toml", "Cargo.lock", "crates", "apps", "rust-toolchain.toml"]
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "root",
+      "dir": ".",
+      "reads": ["Cargo.toml", "Cargo.lock", "crates", "apps", "rust-toolchain.toml"],
+      "b": [
+        {"cmd": "cargo clippy --workspace --all-targets --locked --release -- -D warnings"},
+        {"cmd": "cargo test --workspace --locked --release --no-run --lib --bins --tests"}
+      ],
+      "build": [
+        {"cmd": "cargo build --workspace --locked --release"}
+      ],
+      "tests": [
+        {"cmd": "cargo test --workspace --locked --release --no-fail-fast --lib --bins --tests"}
+      ]
+    }
+  ]
+}
