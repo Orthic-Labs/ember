@@ -1,0 +1,3 @@
+# Ember (.gate.toml) — minimal non-inferable exceptions for Go `gate` native discovery (OD-03).
+
+env = ["CRAFT_FONTS_DIR", "CRAFT_FONTS_REQUIRED", "LIGHTCRAFT_REQUIRE_WINRES"]
