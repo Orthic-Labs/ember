@@ -19,7 +19,12 @@ Ember is Orthic Labs' independently maintained, open-source, pure-Rust photo lib
    path the tracker cites still exists, and `cargo xtask parity --write` refreshes its summary.
 5. Follow the autonomous operation protocol (`plan/execution-plan.md` §7). Don't stop to ask unless §7 lists the decision as the user's.
 
-`plan/` is gitignored (local-only).
+`plan/` is gitignored, so a fresh clone does not have it. Without it, skip the steps that name it: use
+[`docs/architecture.md`](docs/architecture.md) for layers and architecture, `ROADMAP.md` and `docs/gaps.md` for status and
+tasks, and ask only when a missing decision would change the requested outcome.
+
+Every `cargo` command below runs only where **Quality gates** (Non-negotiables) allows it. Where it may not run locally,
+finish the source work and report that check as not run.
 
 **Merging agent branches:** merge one branch, run `cargo xtask ci`, fix, commit — then the next. Two individually green
 branches can still break each other (e.g. a new struct field vs. a new constructor).
