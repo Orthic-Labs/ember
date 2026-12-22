@@ -67,7 +67,8 @@ of it. Full standard: `../craftrules/standards/never-crash.md`
 - **Layering** (`plan/architecture.md` §3, enforced by `cargo xtask layers`): nothing below L5 depends on egui/eframe/winit/rfd.
 - **Everything is a command** (`crates/engine`): id, label, menu path, shortcut, params, enabled(), run(). UI, CLI, control channel and MCP all dispatch by id. Every slider is a `develop` control spec.
 - **Resolution independence:** settings use normalized image coordinates and relative radii; previews and exports must match.
-- **Quality gates:** public Orthic builds/tests/packages run through generated RightKit GitHub Actions only (`.rightgit.json`). Source snapshots may be pushed for CI; only qualified green revisions may become desktop default. CI retains `cargo xtask ci` (fmt, clippy -D warnings, tests, parity, layers, assets, wasm), frontend typecheck/build & target-native qualification. Local work stays source/static-only.
+- **Quality gates:** build & test locally through the Go `gate`: `gate fetch .`, `gate preflight .`, then `gate build . --workspace <crate>` for each changed crate, named as in its `Cargo.toml` (for example `lightcraft-catalog`). CI runs only when Adrian requests it. Never run raw `cargo`, `cargo xtask` included, on the Mac or the Dell. Only a revision whose gate build passed may become the desktop default.
+- **The gate refuses Ember today** (checked 22 December 2026, gate 0.6.10): `gate.json` is retired, & `gate standard .` lists 8 broken rules, mostly build profiles in `Cargo.toml`. Until both are fixed, finish the source work & report builds & tests as not run.
 - **Commits:** one task id per commit (`M2.3: local Laplacian highlights/shadows`). Only green states. End messages with the attribution line required by the environment.
 
 ## Assets: icons, images, fonts (ABSOLUTE RULE — never violate)
@@ -115,7 +116,7 @@ of it. Full standard: `../craftrules/standards/never-crash.md`
 - Export goes through `lightcraft_engine::export` (one encoder for app, CLI, MCP and web); UI-only commands live in
   `crates/ui-egui/src/menus.rs`.
 - Shell gotcha: `mv`/`cp` are aliased interactive here — use `/bin/mv -f` / `/bin/cp -f`.
-- Parallel agents: use explicit file ownership or separate worktrees; public builds use generated RightKit Actions caches, never local `CARGO_TARGET_DIR` overrides; each agent uses its **own control port** (pick one in 18000–19999, never the default 7980) and its own scratch subfolder (`<scratch>/<agent-name>/`) — never `rm -rf` shared paths; delete your target dir when done (disk is shared); keep every `Cargo.toml` valid at all times (the `crates/*` glob means one broken manifest breaks everyone).
+- Parallel agents: use explicit file ownership or separate worktrees; never set `CARGO_TARGET_DIR`, which the gate owns; each agent uses its **own control port** (pick one in 18000–19999, never the default 7980) and its own scratch subfolder (`<scratch>/<agent-name>/`) — never `rm -rf` shared paths; leave the gate's build directories alone, since other builds share them; keep every `Cargo.toml` valid at all times (the `crates/*` glob means one broken manifest breaks everyone).
 - Test corpora: `cargo xtask corpus --download` into `corpus/` (gitignored, CC0 only). Never commit media.
 - Shared real-file test corpora (Photoshop-authored PSDs, etc.) live in [`storytold/photocraft-corpus`](https://github.com/storytold/photocraft-corpus), explained in [craftrules `standards/test-corpora.md`](https://github.com/storytold/craftrules/blob/main/standards/test-corpora.md). Never commit large binary fixtures to this repo; fetch them pinned by commit and sha256-verified, as PhotoCraft does with `cargo xtask corpus`.
 
