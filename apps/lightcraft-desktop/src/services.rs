@@ -412,9 +412,9 @@ mod tests {
     use super::*;
     use std::time::{SystemTime, UNIX_EPOCH};
 
-    fn fixture_dir() -> PathBuf {
+    fn fixture_dir(test: &str) -> PathBuf {
         let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map(|duration| duration.as_nanos()).unwrap_or(0);
-        std::env::temp_dir().join(format!("lightcraft-native-preferences-{}-{stamp}", std::process::id()))
+        std::env::temp_dir().join(format!("lightcraft-native-preferences-{test}-{}-{stamp}", std::process::id()))
     }
 
     #[test]
@@ -432,7 +432,7 @@ mod tests {
 
     #[test]
     fn migration_copies_unknown_fields_once() -> Result<(), Box<dyn std::error::Error>> {
-        let root = fixture_dir();
+        let root = fixture_dir("copies");
         fs::create_dir_all(&root)?;
         let source = root.join("legacy-ui.json");
         let destination = root.join("new/ui.json");
@@ -446,7 +446,7 @@ mod tests {
 
     #[test]
     fn migration_preserves_corrupt_source() -> Result<(), Box<dyn std::error::Error>> {
-        let root = fixture_dir();
+        let root = fixture_dir("corrupt");
         fs::create_dir_all(&root)?;
         let source = root.join("legacy-ui.json");
         let destination = root.join("new/ui.json");
