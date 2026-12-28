@@ -1,3 +1,25 @@
 # Ember (.gate.toml) — minimal non-inferable exceptions for Go `gate` native discovery (OD-03).
 
 env = ["CRAFT_FONTS_DIR", "CRAFT_FONTS_REQUIRED", "LIGHTCRAFT_REQUIRE_WINRES"]
+
+[workspace.lightcraft-desktop]
+clear_tauri_bundle = true
+extra_reads = ["apps/lightcraft-desktop", "crates/av1dec", "NOTICE", "LICENSE-MIT", "LICENSE-APACHE", "docs/licenses", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "right-package.json"]
+# The unsigned app with the AV1 decoder beside it. right-package (RightKit) signs and packs what Gate stores, from right-package.json.
+package = [
+  { systems = ["macos"], outputs = ["app/Ember.app"], cmd = """
+set -e
+T=aarch64-apple-darwin
+A=apps/lightcraft-desktop
+pnpm install --frozen-lockfile
+pnpm exec tsc --noEmit -p $A/web/tsconfig.json
+pnpm exec vite build --config $A/web/vite.config.ts
+cargo build --release --locked -p lightcraft-av1dec --bin ember-av1-worker --target $T
+mkdir -p $A/binaries "$GATE_TARGET_DIR/app"
+cp "$CARGO_TARGET_DIR/$T/release/ember-av1-worker" $A/binaries/ember-av1-worker-$T
+cd $A
+pnpm exec tauri build --target $T --bundles app --no-sign --config tauri.worker.conf.json --config '{"bundle":{"createUpdaterArtifacts":false,"macOS":{"signingIdentity":null}}}' -- --locked
+ditto "$CARGO_TARGET_DIR/$T/release/bundle/macos/Ember.app" "$GATE_TARGET_DIR/app/Ember.app"
+""" },
+  { systems = ["windows"], outputs = ["app/lightcraft-desktop.exe", "app/ember-av1-worker.exe"], cmd = "pnpm install --frozen-lockfile && pnpm exec tsc --noEmit -p apps/lightcraft-desktop/web/tsconfig.json && pnpm exec vite build --config apps/lightcraft-desktop/web/vite.config.ts && cargo build --release --locked -p lightcraft-av1dec --bin ember-av1-worker --target x86_64-pc-windows-msvc && (if not exist apps\\lightcraft-desktop\\binaries mkdir apps\\lightcraft-desktop\\binaries) && copy /y \"%CARGO_TARGET_DIR%\\x86_64-pc-windows-msvc\\release\\ember-av1-worker.exe\" apps\\lightcraft-desktop\\binaries\\ember-av1-worker-x86_64-pc-windows-msvc.exe && cd apps\\lightcraft-desktop && pnpm exec tauri build --no-bundle --no-sign --target x86_64-pc-windows-msvc --config tauri.worker.conf.json -- --locked && (if not exist \"%GATE_TARGET_DIR%\\app\" mkdir \"%GATE_TARGET_DIR%\\app\") && copy /y \"%CARGO_TARGET_DIR%\\x86_64-pc-windows-msvc\\release\\lightcraft-desktop.exe\" \"%GATE_TARGET_DIR%\\app\" && copy /y \"%CARGO_TARGET_DIR%\\x86_64-pc-windows-msvc\\release\\ember-av1-worker.exe\" \"%GATE_TARGET_DIR%\\app\"" },
+]

@@ -26,3 +26,5 @@ plan/
 
 # Legion audit run output (lens packets, per-run epoch keys) stays local; never commit it.
 .audit/
+# The AV1 decoder, put here by the package step in .gate.toml.
+apps/lightcraft-desktop/binaries/

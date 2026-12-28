@@ -511,7 +511,7 @@
       "channel": "env",
       "anchor": "apps/lightcraft-desktop/src/native.rs:820",
       "valueType": "enum",
-      "note": "OS-provided; used for default folders, the dev-install path in right-release.config.mjs and the release scripts. Selects no test mode, root or executable of its own."
+      "note": "OS-provided; used for default folders. Selects no test mode, root or executable of its own."
     },
     {
       "name": "USERPROFILE",
@@ -519,7 +519,7 @@
       "channel": "env",
       "anchor": "crates/engine/src/library.rs:68",
       "valueType": "enum",
-      "note": "OS-provided; used for default folders, the dev-install path in right-release.config.mjs and the release scripts. Selects no test mode, root or executable of its own."
+      "note": "OS-provided; used for default folders. Selects no test mode, root or executable of its own."
     },
     {
       "name": "APPDATA",
@@ -527,7 +527,7 @@
       "channel": "env",
       "anchor": "apps/lightcraft-desktop/src/native.rs:816",
       "valueType": "enum",
-      "note": "OS-provided; used for default folders, the dev-install path in right-release.config.mjs and the release scripts. Selects no test mode, root or executable of its own."
+      "note": "OS-provided; used for default folders. Selects no test mode, root or executable of its own."
     },
     {
       "name": "XDG_CONFIG_HOME",
@@ -535,7 +535,7 @@
       "channel": "env",
       "anchor": "apps/lightcraft-desktop/src/native.rs:824",
       "valueType": "enum",
-      "note": "OS-provided; used for default folders, the dev-install path in right-release.config.mjs and the release scripts. Selects no test mode, root or executable of its own."
+      "note": "OS-provided; used for default folders. Selects no test mode, root or executable of its own."
     },
     {
       "name": "USER",
@@ -543,15 +543,7 @@
       "channel": "env",
       "anchor": "crates/engine/src/devices.rs:41",
       "valueType": "enum",
-      "note": "OS-provided; used for default folders, the dev-install path in right-release.config.mjs and the release scripts. Selects no test mode, root or executable of its own."
-    },
-    {
-      "name": "LOCALAPPDATA",
-      "class": "S6",
-      "channel": "env",
-      "anchor": "right-release.config.mjs:54",
-      "valueType": "enum",
-      "note": "OS-provided; used for default folders, the dev-install path in right-release.config.mjs and the release scripts. Selects no test mode, root or executable of its own."
+      "note": "OS-provided; used for default folders. Selects no test mode, root or executable of its own."
     },
     {
       "name": "SystemRoot",
@@ -559,7 +551,7 @@
       "channel": "env",
       "anchor": "scripts/desktop/finalize-candidate.mjs:95",
       "valueType": "enum",
-      "note": "OS-provided; used for default folders, the dev-install path in right-release.config.mjs and the release scripts. Selects no test mode, root or executable of its own."
+      "note": "OS-provided; used for default folders. Selects no test mode, root or executable of its own."
     },
     {
       "name": "OUT_DIR",

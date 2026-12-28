@@ -251,16 +251,6 @@
       "expires": "2026-11-30"
     },
     {
-      "capability": "release-tooling",
-      "package": "@rightkit/release",
-      "path": "scripts/desktop/static-check.mjs",
-      "reason": "Hand-written Tauri CSP, capability and pin assertions; the shared CSP and capability drift check is requested in the doctor.",
-      "owner": "ember",
-      "date": "2026-10-24",
-      "issue": "bogusyogi/rightkit#1136",
-      "expires": "2026-11-30"
-    },
-    {
       "capability": "localization",
       "package": "@rightkit/i18n",
       "path": "crates/ui-egui/src/i18n.rs",
