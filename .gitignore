@@ -28,3 +28,6 @@ plan/
 .audit/
 # The AV1 decoder, put here by the package step in .gate.toml.
 apps/lightcraft-desktop/binaries/
+
+# Notes an earlier release tool left here
+.rightkit/build-helper-trace.json
