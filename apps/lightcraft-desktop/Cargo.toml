@@ -42,6 +42,7 @@ rightkit-logs = { version = "=0.3.5", default-features = false }
 rightkit-fs = { version = "=0.4.7", default-features = false, features = ["fs"] }
 
 [target.'cfg(any(target_os = "macos", target_os = "windows"))'.build-dependencies]
+rightkit-build-script = "=0.1.0"
 tauri-build = { version = "=2.7.3", features = [] }
 
 [target.'cfg(any(target_os = "macos", target_os = "windows"))'.dev-dependencies]
