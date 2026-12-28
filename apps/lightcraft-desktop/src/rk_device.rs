@@ -63,6 +63,11 @@ mod tests {
 
     #[test]
     fn device_id_is_a_stable_uuid_v4() {
+        // Only a debug build has the memory store. A release build must refuse, never use the OS store or invent an id.
+        if !cfg!(debug_assertions) {
+            assert!(device_id().is_err());
+            return;
+        }
         let first = device_id().expect("device id");
         let second = device_id().expect("device id");
         assert_eq!(first, second);

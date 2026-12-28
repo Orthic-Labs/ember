@@ -18,6 +18,7 @@ plan/
 # React/Tauri desktop generated inputs
 /node_modules/
 /apps/lightcraft-desktop/web/dist/
+/apps/lightcraft-desktop/gen/schemas/
 /.cache/
 /artifacts/
 *.tsbuildinfo
@@ -26,3 +27,8 @@ plan/
 
 # Legion audit run output (lens packets, per-run epoch keys) stays local; never commit it.
 .audit/
+# The AV1 decoder, put here by the package step in .gate.toml.
+apps/lightcraft-desktop/binaries/
+
+# Notes an earlier release tool left here
+.rightkit/build-helper-trace.json

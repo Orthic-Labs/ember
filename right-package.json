@@ -1,0 +1,13 @@
+{
+  "app": "ember",
+  "provider": "github-releases",
+  "repository": "Orthic-Labs/ember",
+  "mac": {
+    "installer": "Ember_aarch64.dmg",
+    "updater": "Ember_aarch64.app.tar.gz"
+  },
+  "windows": {
+    "installer": "Ember_x64-setup.exe",
+    "project": "apps/lightcraft-desktop"
+  }
+}

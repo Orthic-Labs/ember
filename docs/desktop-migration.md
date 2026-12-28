@@ -23,9 +23,9 @@ Temporary runner exception: candidate admission uses `macos-15` because publishe
 | Workspace CI, Windows x64 | Source contracts, React typecheck/build, then existing Rust fmt, clippy, tests, parity, layers, assets & WASM gates; Windows follows verified Mac workspace gates |
 | Native candidate, macOS arm64 & Windows x64 | Right Release development build, Cargo compiler-artifact records, embedded frontend, Tauri app/DMG or NSIS package, hash verification, installation on CI runner & hidden native QA |
 
-First CI resolves missing Rust dependencies, emits bounded Cargo.lock bytes & SHA-256, then fails until verified lock is committed. Subsequent gates use `--locked`. Cargo commands go through `@rightkit/release/managed-cargo.mjs`.
+First CI resolves missing Rust dependencies, emits bounded Cargo.lock bytes & SHA-256, then fails until verified lock is committed. Subsequent gates use `--locked`.
 
-Candidate scripts use supported `development.targets.mac|win` config in `right-release.config.mjs`. `build-native.mjs` supplies pinned licensed craft-fonts, records compiler outputs, packages target-native app & collects attribution. Candidate build keeps build & installation in one Right Release invocation, preserving its installer freshness check, then records installed executable identity & hash. `candidate-qualification.mjs` verifies that installed copy remains unchanged, then runs ignored `native_qualification` with `qa-native` on CI. Native test stays ignored in ordinary workspace tests.
+Gate builds the app: the package step in `.gate.toml` makes the unsigned app with the AV1 decoder beside it. RightKit's `right-package` signs and packs it, from `right-package.json`.
 
 Current candidate route is unsigned development qualification. macOS receives required ad-hoc signature through Right Release. Candidate run uploads CI artifacts & evidence; it creates no product release, updater publication or release tag. Protected signing/publication requires separately declared RightKit release targets & chain.
 
@@ -53,12 +53,12 @@ Astra layout with Fable refinements uses existing RightKit AppShell & SegmentedC
 
 ## Desktop updater publication
 
-The desktop app updates through `tauri-plugin-updater` and `@rightkit/app-update` (`apps/lightcraft-desktop/web/src/updates.ts`). The endpoint is `https://github.com/Orthic-Labs/ember/releases/latest/download/latest.json` and the public key is the suite updater key (`29395F9FF466261D`, identical to HeardRight, GenRight and MailRight); Ember has no key of its own. `right-release.config.mjs` declares the NSIS setup exe and macOS `.app.tar.gz` (with their `.sig`) under `targets.<os>.updater.artifacts`; the portable zips stay under `targets.<os>.artifacts` and are not in `latest.json`. Candidate bundles disable updater artifacts (`tauri.candidate.conf.json`), so the updater bundles come from a native-host release bundle signed by `right-release sign-updater`.
+The desktop app updates through `tauri-plugin-updater` and `@rightkit/app-update` (`apps/lightcraft-desktop/web/src/updates.ts`). The endpoint is `https://github.com/Orthic-Labs/ember/releases/latest/download/latest.json` and the public key is the suite updater key (`29395F9FF466261D`, identical to HeardRight, GenRight and MailRight); Ember has no key of its own. `right-package` makes the Windows installer, the Mac disk image and the updater files with their signatures.
 
-Publish a sealed release, one run per platform (both share one `latest.json`):
+Upload a packed release; it is a dry run without `--apply`:
 
 ```sh
-right-release publish-update --release <id> --platform win|mac --tier update
+right-upload --tier update FOLDER...
 ```
 
 `--tier update` writes tier `update`; Ember ignores the manifest tier (`getTier` returns `patch`, `isEligible` is true), so every published release is available to every user. `UPDATER_PROVISIONED` stays false until the first signed `latest.json` is live and a release proves the check; flip it only then.

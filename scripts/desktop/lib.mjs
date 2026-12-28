@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -76,18 +76,6 @@ export function currentPlatform() {
   if (process.platform === "darwin") return "macos";
   if (process.platform === "win32") return "windows";
   fail("native desktop script requires macOS or Windows runner");
-}
-
-export function releaseConfigPath() {
-  return path.resolve(repoRoot, process.env.RIGHTKIT_RELEASE_CONFIG || "right-release.config.mjs");
-}
-
-export async function loadReleaseConfig() {
-  const configPath = releaseConfigPath();
-  requireFile(configPath, "RightKit release config");
-  const module = await import(`${pathToFileURL(configPath).href}?desktop=${Date.now()}`);
-  if (!module.default || typeof module.default !== "object") fail("RightKit release config must export default object");
-  return { config: module.default, configPath };
 }
 
 export function artifactRoot() {
